@@ -1286,3 +1286,25 @@ section[id] {
     color: #081B2A;
     transform: translateY(-4px);
 }
+
+/* FINAL SECTION SPACING FIX */
+
+section.process-section,
+section.testimonials-section,
+section.faq-section,
+section.pricing-section,
+section.cta-section {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+@media (max-width: 600px) {
+    section.process-section,
+    section.testimonials-section,
+    section.faq-section,
+    section.pricing-section,
+    section.cta-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
