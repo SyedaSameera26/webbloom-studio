@@ -91,11 +91,11 @@ if (menuToggle && navLinks) {
         );
     });
 
-    navLinks.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-            closeMenu();
-        }
+    navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function() {
+        closeMenu();
     });
+});
 }
 
 
