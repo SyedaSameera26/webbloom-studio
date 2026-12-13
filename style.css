@@ -286,15 +286,30 @@ footer span {
 }
 
 @media (max-width: 600px) {
+
   nav {
-    flex-direction: column;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 15px;
   }
 
+  .menu-toggle {
+    display: block;
+  }
+
   nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    text-align: center;
+    padding: 20px 0;
     gap: 15px;
+  }
+
+  nav ul#navLinks.active {
+    display: flex;
   }
 
   .services-grid,
@@ -310,7 +325,6 @@ footer span {
     padding: 60px 0;
   }
 }
-
 /* SCROLL ANIMATIONS */
 
 .reveal {
@@ -401,8 +415,8 @@ footer span {
     padding: 20px 0;
   }
 
-  nav ul#navLinks.active {
-    display: flex;
+  nav ul {
+    display: none;
 }
 }
 
