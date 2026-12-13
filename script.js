@@ -65,32 +65,39 @@ topButton.addEventListener('click', () => {
   });
 });
 
+
 // MOBILE NAVIGATION MENU
 
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('active');
+if (menuToggle && navLinks) {
 
-  menuToggle.setAttribute('aria-expanded', isOpen);
-  menuToggle.setAttribute(
-    'aria-label',
-    isOpen ? 'Close navigation menu' : 'Open navigation menu'
-  );
+    function closeMenu() {
+        navLinks.classList.remove('active');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
 
-  menuToggle.textContent = isOpen ? '✕' : '☰';
-});
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
 
-// Close menu after selecting a link
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    menuToggle.textContent = '☰';
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
-  });
-});
+        menuToggle.textContent = isOpen ? '✕' : '☰';
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        menuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+    });
+
+    navLinks.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+            closeMenu();
+        }
+    });
+}
+
 
 // CONTACT FORM
 
