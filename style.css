@@ -1308,3 +1308,12 @@ section.cta-section {
         padding-right: 5%;
     }
 }
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card.featured {
+        transform: none;
+    }
+}
