@@ -1317,3 +1317,33 @@ section.cta-section {
         transform: none;
     }
 }
+
+/* FAQ INTERACTION POLISH */
+
+.faq-container details {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.faq-container details:hover {
+    border-color: #D4AF37;
+    box-shadow: 0 8px 20px rgba(8, 27, 42, 0.08);
+}
+
+.faq-container summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.faq-container summary::after {
+    content: "+";
+    color: #B58B28;
+    font-size: 24px;
+}
+
+.faq-container details[open] summary::after {
+    content: "−";
+}
