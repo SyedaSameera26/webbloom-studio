@@ -401,9 +401,9 @@ footer span {
     padding: 20px 0;
   }
 
-  nav ul.active {
+  nav ul#navLinks.active {
     display: flex;
-  }
+}
 }
 
 /* CONTACT FORM */
